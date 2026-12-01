@@ -1,0 +1,137 @@
+:root {
+  --ink: #14213d;
+  --muted: #566074;
+  --line: #d8dde6;
+  --wash: #f2f4f8;
+  --paper: #ffffff;
+  --gold: #b0802a;
+  --gold-soft: #f3e7c9;
+  --great: #17734a;
+  --good: #5d8a1e;
+  --fair: #b87400;
+  --poor: #b3342a;
+  --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.45 var(--sans); }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; margin: 0; letter-spacing: 0.005em; }
+h2 { font-size: 1.3rem; margin: 1.6rem 0 0.6rem; }
+h3 { font-size: 1.1rem; }
+p { margin: 0.35rem 0; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.muted { color: var(--muted); font-size: 0.92rem; }
+
+/* Header */
+.top { background: var(--ink); color: #fff; border-bottom: 4px solid var(--gold); position: sticky; top: 0; z-index: 5; }
+.top-inner { max-width: 720px; margin: 0 auto; padding: 0.8rem 1rem 0; display: grid; gap: 0.6rem; }
+.top h1 { font-size: 1.35rem; }
+.city { display: grid; gap: 0.2rem; font-size: 0.85rem; color: #cfd6e6; }
+.city select { height: 48px; border-radius: 8px; border: 0; padding: 0 0.8rem; background: #fff; color: var(--ink); font-size: 1.05rem; }
+.tabs { display: flex; gap: 1.2rem; }
+.tabs button { background: none; border: 0; color: #cfd6e6; padding: 0.7rem 0.1rem; min-height: 44px; font-size: 1rem; border-bottom: 3px solid transparent; margin-bottom: -4px; cursor: pointer; }
+.tabs button[aria-current='page'] { color: #fff; border-bottom-color: var(--gold); font-weight: 600; }
+
+.wrap { max-width: 720px; margin: 0 auto; padding: 0.5rem 1rem 6rem; }
+
+/* Buttons */
+.btn { min-height: 44px; border-radius: 8px; padding: 0 1rem; cursor: pointer; border: 1px solid transparent; font-weight: 600; }
+.btn-primary { background: var(--ink); color: #fff; }
+.btn-primary:disabled { opacity: 0.6; cursor: progress; }
+.btn-quiet { background: var(--wash); border-color: var(--line); color: var(--ink); }
+.btn-link { background: none; color: var(--ink); text-decoration: underline; padding: 0 0.2rem; }
+.btn-wide { width: 100%; }
+.fab { position: fixed; left: 1rem; right: 1rem; bottom: max(1rem, env(safe-area-inset-bottom)); width: auto; max-width: 688px; margin: 0 auto; box-shadow: 0 6px 18px rgba(20, 33, 61, 0.35); z-index: 4; }
+
+/* Rating chips: colour AND words, so it never relies on colour alone */
+.chip { display: inline-block; padding: 0.1rem 0.55rem; border-radius: 999px; font-size: 0.88rem; color: #fff; white-space: nowrap; }
+.chip b { font-variant-numeric: tabular-nums; }
+.chip-great { background: var(--great); }
+.chip-good { background: var(--good); }
+.chip-fair { background: var(--fair); }
+.chip-poor { background: var(--poor); }
+
+/* Slot rows */
+.slots { list-style: none; margin: 0; padding: 0; }
+.slot { padding: 0.9rem 0 0.9rem 0.8rem; border-top: 1px solid var(--line); display: grid; gap: 0.35rem; justify-items: start; }
+.slot:last-child { border-bottom: 1px solid var(--line); }
+.slot-lead { border-left: 4px solid var(--gold); background: linear-gradient(90deg, var(--gold-soft), transparent 70%); }
+.slot-main { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; width: 100%; padding-right: 0.2rem; }
+.slot-when { display: grid; }
+.slot-time { font-family: var(--serif); font-size: 1.3rem; font-weight: 600; }
+.slot-day { color: var(--muted); font-size: 0.92rem; }
+.slot-reason { margin: 0; }
+.ranked { margin-top: 0.6rem; }
+
+/* Week list */
+.legend { margin-top: -0.3rem; }
+.days { list-style: none; margin: 0.4rem 0 0; padding: 0; }
+.day { border-top: 1px solid var(--line); }
+.day:last-child { border-bottom: 1px solid var(--line); }
+.day-head { width: 100%; text-align: left; background: none; border: 0; padding: 0.8rem 0.1rem; min-height: 56px; cursor: pointer; display: grid; grid-template-columns: 1fr auto; grid-template-areas: 'name strip' 'weather temps' 'rain best'; gap: 0.15rem 0.8rem; align-items: center; }
+.day-head:hover { background: var(--wash); }
+.day-name { grid-area: name; font-family: var(--serif); font-size: 1.15rem; font-weight: 600; }
+.day-weather { grid-area: weather; color: var(--muted); font-size: 0.92rem; }
+.strip { grid-area: strip; display: inline-flex; align-items: flex-end; gap: 4px; height: 38px; justify-self: end; }
+.bar { display: block; width: 12px; border-radius: 3px 3px 0 0; }
+.bar-great { background: var(--great); }
+.bar-good { background: var(--good); }
+.bar-fair { background: var(--fair); }
+.bar-poor { background: var(--poor); }
+.bar-none { height: 4px; background: transparent; border-bottom: 2px dashed var(--line); }
+.day-temps { grid-area: temps; justify-self: end; font-variant-numeric: tabular-nums; font-weight: 600; }
+.day-temps small { color: var(--muted); font-weight: 400; font-size: 0.95rem; }
+.day-rain { grid-area: rain; color: var(--muted); font-size: 0.92rem; }
+.day-best { grid-area: best; justify-self: end; font-size: 0.9rem; text-align: right; }
+.day-body { padding: 0 0 0.8rem 0.4rem; }
+.foot { margin-top: 0.8rem; }
+
+/* Notices and states */
+.notice { border-radius: 8px; padding: 0.8rem 0.9rem; margin: 0.9rem 0; border: 1px solid var(--line); background: var(--wash); }
+.notice p { margin: 0.3rem 0 0.7rem; }
+.notice-error { border-color: #e4b4af; background: #fbeeed; }
+.notice-warn { border-color: #e6c987; background: #fdf4df; }
+.notice-ok { border-color: #a9d3bd; background: #eaf6ef; }
+.notice .btn { margin-left: 0.4rem; }
+.empty { border: 2px dashed var(--line); border-radius: 8px; padding: 1.4rem 1rem; margin: 1rem 0; text-align: center; }
+.skeleton { margin-top: 1rem; }
+.skel-row { padding: 1rem 0; border-top: 1px solid var(--line); display: grid; gap: 0.5rem; }
+.skel { display: block; height: 14px; border-radius: 4px; background: linear-gradient(90deg, var(--wash), #e4e8ef, var(--wash)); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
+.skel-a { width: 45%; height: 20px; }
+.skel-b { width: 80%; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+/* Saved showings */
+.saved { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.9rem; }
+.saved-item { border: 1px solid var(--line); border-radius: 8px; padding: 0.9rem; display: grid; gap: 0.2rem; justify-items: start; }
+.saved-when { font-weight: 600; }
+.saved-forecast { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+.saved-flag { margin: 0 0 0.4rem; padding: 0.55rem 0.7rem; border-radius: 6px; font-weight: 600; width: 100%; }
+.saved-bad { border-color: var(--poor); border-width: 2px; }
+.saved-bad .saved-flag { background: #fbeeed; color: #8c241c; }
+.saved-worse { border-color: var(--fair); border-width: 2px; }
+.saved-worse .saved-flag { background: #fdf4df; color: #7a4d00; }
+.saved-item .btn { margin-top: 0.4rem; }
+
+/* Booking sheet */
+.backdrop { position: fixed; inset: 0; background: rgba(20, 33, 61, 0.55); display: flex; align-items: flex-end; justify-content: center; z-index: 10; }
+.sheet { background: var(--paper); width: 100%; max-width: 520px; border-radius: 16px 16px 0 0; padding: 1rem 1rem max(1.2rem, env(safe-area-inset-bottom)); max-height: 92vh; overflow: auto; }
+.sheet-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.6rem; }
+.sheet-head h2 { margin: 0; font-size: 1.2rem; }
+form { display: grid; gap: 0.9rem; }
+label { display: grid; gap: 0.25rem; font-weight: 600; font-size: 0.95rem; }
+input, select { height: 48px; border: 1px solid #9aa4b6; border-radius: 8px; padding: 0 0.7rem; background: #fff; font-weight: 400; width: 100%; }
+input[aria-invalid='true'], select[aria-invalid='true'] { border-color: var(--poor); border-width: 2px; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+.field-error { color: var(--poor); font-weight: 600; font-size: 0.9rem; }
+.preview { background: var(--wash); border-radius: 8px; padding: 0.7rem; display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; min-height: 48px; }
+@media (min-width: 640px) {
+  .backdrop { align-items: center; }
+  .sheet { border-radius: 16px; }
+  .day-head { grid-template-columns: 9rem 1fr auto auto; grid-template-areas: 'name weather strip temps' 'name rain best best'; }
+}
+@media (prefers-reduced-motion: reduce) { .skel { animation: none; } }
